@@ -1,0 +1,35 @@
+# Secrets & environment
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# n8n local data
+n8n-data/
+.n8n/
+*.sqlite
+*.sqlite3
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
+
+# Database dumps & logs
+*.dump
+*.backup
+*.log
+logs/
+
+# Temporary staging & test outputs
+.tmp/

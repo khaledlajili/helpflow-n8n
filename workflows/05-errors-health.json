@@ -1,0 +1,287 @@
+{
+  "id": "wf05OpsErrors001",
+  "name": "WF-05 | Errors, Retries, and Health",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "f05-01",
+      "name": "Error Trigger",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -200
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const items = $input.all();\nif (items.length === 0) return [];\nconst d = items[0].json || {};\nconst execution = d.execution || {};\nconst workflow = d.workflow || {};\nconst error = execution.error || {};\n\nconst redact = (s) => String(s || '')\n  .replace(/cfut_[A-Za-z0-9]{10,}/g, '[REDACTED]')\n  .replace(/gsk_[A-Za-z0-9]{10,}/g, '[REDACTED]')\n  .replace(/sk-or-v1-[A-Za-z0-9]{10,}/g, '[REDACTED]')\n  .replace(/Bearer\\s+[A-Za-z0-9._-]{10,}/g, 'Bearer [REDACTED]');\n\nconst msg = redact(error.message || error.description || 'unknown error').slice(0, 500);\n\nreturn [{ json: {\n  execution_id: String(execution.id || ''),\n  workflow_id: String(workflow.id || ''),\n  workflow_name: String(workflow.name || ''),\n  node_name: String(execution.lastNodeExecuted || ''),\n  error_class: String(error.name || 'Error').slice(0, 120),\n  error_message: msg,\n  ticket_ref: null,\n  metadata: {\n    mode: execution.mode || null,\n    retry_of: execution.retryOf || null\n  }\n} }];"
+      },
+      "id": "f05-02",
+      "name": "Normalize Error",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        -200
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO helpflow.ops_error_log\n  (execution_id, workflow_id, workflow_name, node_name, error_class, error_message, ticket_ref, metadata_json)\nSELECT\n  elem->>'execution_id',\n  elem->>'workflow_id',\n  elem->>'workflow_name',\n  elem->>'node_name',\n  elem->>'error_class',\n  elem->>'error_message',\n  elem->>'ticket_ref',\n  COALESCE(elem->'metadata', '{}'::jsonb)\nFROM jsonb_array_elements($1::jsonb) AS elem\nRETURNING id;",
+        "options": {
+          "queryReplacement": "={{ [JSON.stringify([$json])] }}"
+        }
+      },
+      "id": "f05-03",
+      "name": "Log Error",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [
+        440,
+        -200
+      ],
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "postgres": {
+          "id": "helpflow-postgres",
+          "name": "HelpFlow Postgres"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "id": "f05-04",
+      "name": "Done",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        660,
+        -200
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "GET",
+        "path": "helpflow/health",
+        "responseMode": "responseNode",
+        "authentication": "headerAuth",
+        "options": {}
+      },
+      "id": "f05-05",
+      "name": "Health Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        200
+      ],
+      "webhookId": "f5a6b7c8-d9e0-4f1a-8b2c-123456789abc",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "helpflow-admin-token",
+          "name": "HelpFlow Admin Token"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const items = $input.all();\nconst d = items.length ? items[0].json : {};\nconst q = d.query || {};\nconst probe = String(q.probe || 'none');\nreturn [{ json: { probe } }];"
+      },
+      "id": "f05-06",
+      "name": "Normalize Health",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT\n  true AS db_ok,\n  EXISTS(SELECT 1 FROM pg_extension WHERE extname = 'vector') AS pgvector_ok,\n  (SELECT count(*)::int FROM public.helpflow_kb_chunks) AS kb_chunks,\n  (SELECT count(*)::int FROM helpflow.kb_ingest_pending) AS pending,\n  (SELECT count(*)::int FROM helpflow.tickets WHERE status = 'awaiting_human') AS awaiting_human;",
+        "options": {}
+      },
+      "id": "f05-07",
+      "name": "Health Query",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [
+        440,
+        200
+      ],
+      "onError": "continueRegularOutput",
+      "alwaysOutputData": true,
+      "credentials": {
+        "postgres": {
+          "id": "helpflow-postgres",
+          "name": "HelpFlow Postgres"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "healthy",
+              "leftValue": "={{ $json.db_ok === true && $json.pgvector_ok === true && ($json.kb_chunks || 0) > 0 && $('Normalize Health').first().json.probe !== 'force_unhealthy' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "f05-08",
+      "name": "Healthy?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        660,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { status: 'ok', checks: { db: 'ok', pgvector: 'ok', kb_chunks: $json.kb_chunks, pending: $json.pending, awaiting_human: $json.awaiting_human } } }}",
+        "options": {}
+      },
+      "id": "f05-09",
+      "name": "Respond Healthy",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        880,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { status: 'error', checks: { db: ($json.db_ok === true ? 'ok' : 'unreachable'), pgvector: ($json.pgvector_ok === true ? 'ok' : 'missing'), kb_chunks: ($json.kb_chunks || 0), probe: $('Normalize Health').first().json.probe } } }}",
+        "options": {
+          "responseCode": 503
+        }
+      },
+      "id": "f05-10",
+      "name": "Respond Unhealthy",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        880,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Normalize Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Error": {
+      "main": [
+        [
+          {
+            "node": "Log Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log Error": {
+      "main": [
+        [
+          {
+            "node": "Done",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Health Webhook": {
+      "main": [
+        [
+          {
+            "node": "Normalize Health",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Health": {
+      "main": [
+        [
+          {
+            "node": "Health Query",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Health Query": {
+      "main": [
+        [
+          {
+            "node": "Healthy?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Healthy?": {
+      "main": [
+        [
+          {
+            "node": "Respond Healthy",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond Unhealthy",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

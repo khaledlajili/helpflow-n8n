@@ -1,0 +1,82 @@
+# HelpFlow — Render Blueprint for a Free n8n web service backed by Neon.
+#
+# Sensitive/environment-specific values use `sync: false` and are set in the
+# Render dashboard (sourced from your local .env values).
+#
+# No `disk:` section is used because Render Free does not support persistent
+# disks; all durable state lives in Neon PostgreSQL. If you wipe/recreate
+# Neon, re-run ./scripts/s11-neon-setup.sh and re-import credentials/workflows.
+
+services:
+  - type: web
+    name: helpflow-n8n
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /healthz
+    autoDeploy: false
+    envVars:
+      # --- Neon PostgreSQL connection ------------------------------------
+      - key: DB_TYPE
+        value: postgresdb
+      - key: DB_POSTGRESDB_HOST
+        sync: false
+      - key: DB_POSTGRESDB_PORT
+        value: "5432"
+      - key: DB_POSTGRESDB_DATABASE
+        value: neondb
+      - key: DB_POSTGRESDB_USER
+        sync: false
+      - key: DB_POSTGRESDB_PASSWORD
+        sync: false
+      - key: DB_POSTGRESDB_SSL_ENABLED
+        value: "true"
+      - key: DB_POSTGRESDB_POOL_SIZE
+        value: "5"
+
+      # --- n8n public URL & encryption -----------------------------------
+      - key: N8N_HOST
+        sync: false
+      - key: N8N_PROTOCOL
+        value: https
+      - key: N8N_PORT
+        value: "5678"
+      - key: N8N_LISTEN_ADDRESS
+        value: "0.0.0.0"
+      - key: N8N_EDITOR_BASE_URL
+        sync: false
+      - key: WEBHOOK_URL
+        sync: false
+      - key: N8N_ENCRYPTION_KEY
+        sync: false
+      - key: N8N_SECURE_COOKIE
+        value: "true"
+      - key: N8N_PROXY_HOPS
+        value: "1"
+      - key: GENERIC_TIMEZONE
+        value: Africa/Tunis
+      - key: TZ
+        value: Africa/Tunis
+
+      # --- Security & telemetry flags ------------------------------------
+      - key: N8N_BLOCK_ENV_ACCESS_IN_NODE
+        value: "true"
+      - key: N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS
+        value: "true"
+      - key: N8N_COMMUNITY_PACKAGES_ENABLED
+        value: "false"
+      - key: N8N_DIAGNOSTICS_ENABLED
+        value: "false"
+      - key: N8N_PERSONALIZATION_ENABLED
+        value: "false"
+      - key: N8N_VERSION_NOTIFICATIONS_ENABLED
+        value: "false"
+
+      # --- Execution pruning ---------------------------------------------
+      - key: EXECUTIONS_DATA_PRUNE
+        value: "true"
+      - key: EXECUTIONS_DATA_MAX_AGE
+        value: "168"
+      - key: EXECUTIONS_DATA_PRUNE_MAX_COUNT
+        value: "50000"

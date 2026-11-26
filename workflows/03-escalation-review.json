@@ -1,0 +1,743 @@
+{
+  "id": "wf03EscalationRvw1",
+  "name": "WF-03 | Escalate and Request Review",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "helpflow/escalate",
+        "responseMode": "responseNode",
+        "authentication": "headerAuth",
+        "options": {}
+      },
+      "id": "e01",
+      "name": "Escalate Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        -200
+      ],
+      "webhookId": "e1e2e3e4-e5e6-4789-9abc-def012345678",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "helpflow-admin-token",
+          "name": "HelpFlow Admin Token"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const items = $input.all();\nif (items.length === 0) return [];\nconst raw = items[0].json.body || items[0].json;\nconst ticket_id = (raw.ticket_id || '').toString();\nconst ticket_ref = (raw.ticket_ref || '').toString();\nconst reason_code = (raw.reason_code || 'escalated').toString().slice(0, 64);\nconst source = (raw.source || 'unknown').toString().slice(0, 32);\nconst summary = (raw.summary || '').toString().slice(0, 500);\nif (!ticket_id) throw new Error('ticket_id is required');\nreturn [{ json: { ticket_id, ticket_ref, reason_code, source, summary } }];"
+      },
+      "id": "e02",
+      "name": "Normalize Escalation",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        -200
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "UPDATE helpflow.tickets SET status = 'awaiting_human', route = 'human_review', needs_human = true, reason_code = $2 WHERE id = $1::uuid AND status NOT IN ('answered','closed','resolved','escalated') RETURNING id, public_ref, status, route, reason_code;",
+        "options": {
+          "queryReplacement": "={{ [$json.ticket_id, $json.reason_code] }}"
+        }
+      },
+      "id": "e03",
+      "name": "Mark Awaiting Human",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [
+        440,
+        -200
+      ],
+      "alwaysOutputData": true,
+      "credentials": {
+        "postgres": {
+          "id": "helpflow-postgres",
+          "name": "HelpFlow Postgres"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "escalated",
+              "leftValue": "={{ !!$json.id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "e04",
+      "name": "Escalated?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        660,
+        -200
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO helpflow.ticket_events (ticket_id, event_type, actor_type, reason_code, metadata_json) VALUES ($1::uuid, 'escalated', 'system', $2, jsonb_build_object('source', $3::text, 'summary', $4::text)) RETURNING id;",
+        "options": {
+          "queryReplacement": "={{ [$json.id, $('Normalize Escalation').item.json.reason_code, $('Normalize Escalation').item.json.source, $('Normalize Escalation').item.json.summary] }}"
+        }
+      },
+      "id": "e05",
+      "name": "Log Escalation",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [
+        880,
+        -200
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "helpflow-postgres",
+          "name": "HelpFlow Postgres"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{ json: { notified: false, channel: 'stub', note: 'Notification is a stub for the demo. Escalation is already persisted.' } }];"
+      },
+      "id": "e06",
+      "name": "Stub Notify",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        -200
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { escalated: true, ticket_ref: $('Mark Awaiting Human').item.json.public_ref, status: 'awaiting_human', route: 'human_review', reason_code: $('Normalize Escalation').item.json.reason_code, notified: false } }}",
+        "options": {}
+      },
+      "id": "e07",
+      "name": "Respond Escalated",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1320,
+        -200
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { escalated: false, reason: 'ticket_not_open', message: 'Ticket not found or already resolved.' } }}",
+        "options": {
+          "responseCode": 409
+        }
+      },
+      "id": "e08",
+      "name": "Respond Conflict",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        880,
+        -100
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "helpflow/review",
+        "responseMode": "responseNode",
+        "authentication": "headerAuth",
+        "options": {}
+      },
+      "id": "e09",
+      "name": "Review Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        200
+      ],
+      "webhookId": "e9e8e7e6-e5e6-4789-9abc-def012345679",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "helpflow-reviewer-token",
+          "name": "HelpFlow Reviewer Token"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const items = $input.all();\nif (items.length === 0) return [];\nconst raw = items[0].json.body || items[0].json;\nconst headers = (items[0].json.headers || {});\nconst ticket_ref = (raw.ticket_ref || '').toString();\nconst decision = (raw.decision || '').toString();\nconst final_answer = raw.final_answer ? String(raw.final_answer).slice(0, 4000) : null;\nconst reviewer_id = (headers['x-helpflow-reviewer-id'] || 'reviewer-unknown').toString().slice(0, 64);\nconst ALLOWED = ['approve', 'reject', 'edit_and_approve'];\nif (!ticket_ref) throw new Error('ticket_ref is required');\nif (!ALLOWED.includes(decision)) throw new Error('decision must be one of ' + ALLOWED.join(','));\nreturn [{ json: { ticket_ref, decision, final_answer, reviewer_id } }];"
+      },
+      "id": "e10",
+      "name": "Normalize Review",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "approve",
+              "leftValue": "={{ $json.decision === 'approve' || $json.decision === 'edit_and_approve' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "e11",
+      "name": "Approve?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "WITH upd AS (UPDATE helpflow.tickets SET status = 'answered', route = 'auto_answer', reason_code = 'human_approved' WHERE public_ref = $1 AND status = 'awaiting_human' RETURNING id, public_ref) SELECT id, public_ref FROM upd;",
+        "options": {
+          "queryReplacement": "={{ [$('Normalize Review').item.json.ticket_ref] }}"
+        }
+      },
+      "id": "e12",
+      "name": "Approve Ticket",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [
+        660,
+        100
+      ],
+      "alwaysOutputData": true,
+      "credentials": {
+        "postgres": {
+          "id": "helpflow-postgres",
+          "name": "HelpFlow Postgres"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "WITH upd AS (UPDATE helpflow.tickets SET status = 'escalated', route = 'human_review', reason_code = 'human_rejected' WHERE public_ref = $1 AND status = 'awaiting_human' RETURNING id, public_ref) SELECT id, public_ref FROM upd;",
+        "options": {
+          "queryReplacement": "={{ [$('Normalize Review').item.json.ticket_ref] }}"
+        }
+      },
+      "id": "e13",
+      "name": "Reject Ticket",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [
+        660,
+        300
+      ],
+      "alwaysOutputData": true,
+      "credentials": {
+        "postgres": {
+          "id": "helpflow-postgres",
+          "name": "HelpFlow Postgres"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "updated",
+              "leftValue": "={{ !!$json.id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "e14",
+      "name": "Approved?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "updated",
+              "leftValue": "={{ !!$json.id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "e15",
+      "name": "Rejected?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO helpflow.ticket_events (ticket_id, event_type, actor_type, actor_ref, reason_code, metadata_json) VALUES ($1::uuid, 'approved', 'human', $2, 'human_approved', jsonb_build_object('decision', $3::text, 'has_final_answer', $4::boolean)) RETURNING id;",
+        "options": {
+          "queryReplacement": "={{ [$('Approve Ticket').item.json.id, $('Normalize Review').item.json.reviewer_id, $('Normalize Review').item.json.decision, !!$('Normalize Review').item.json.final_answer] }}"
+        }
+      },
+      "id": "e16",
+      "name": "Log Approved",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [
+        1100,
+        100
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "helpflow-postgres",
+          "name": "HelpFlow Postgres"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO helpflow.ticket_events (ticket_id, event_type, actor_type, actor_ref, reason_code, metadata_json) VALUES ($1::uuid, 'rejected', 'human', $2, 'human_rejected', jsonb_build_object('decision', 'reject')) RETURNING id;",
+        "options": {
+          "queryReplacement": "={{ [$('Reject Ticket').item.json.id, $('Normalize Review').item.json.reviewer_id] }}"
+        }
+      },
+      "id": "e17",
+      "name": "Log Rejected",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [
+        1100,
+        300
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "helpflow-postgres",
+          "name": "HelpFlow Postgres"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "has-answer",
+              "leftValue": "={{ !!$('Normalize Review').item.json.final_answer }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "e18",
+      "name": "Has Final Answer?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1320,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO helpflow.messages (ticket_id, role, redacted_content, content_hash, source_message_id, model_id, prompt_version) VALUES ($1::uuid, 'reviewer', $2, helpflow.hash_text($2), NULL, NULL, 's8-reviewer') RETURNING id;",
+        "options": {
+          "queryReplacement": "={{ [$('Approve Ticket').item.json.id, $('Normalize Review').item.json.final_answer] }}"
+        }
+      },
+      "id": "e19",
+      "name": "Insert Reviewer Answer",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [
+        1540,
+        50
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "helpflow-postgres",
+          "name": "HelpFlow Postgres"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: true, ticket_ref: $('Approve Ticket').item.json.public_ref, decision: $('Normalize Review').item.json.decision, status: 'answered', reviewer_id: $('Normalize Review').item.json.reviewer_id, answer_recorded: !!$('Normalize Review').item.json.final_answer } }}",
+        "options": {}
+      },
+      "id": "e20",
+      "name": "Respond Approved",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1760,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: true, ticket_ref: $('Reject Ticket').item.json.public_ref, decision: 'reject', status: 'escalated', reviewer_id: $('Normalize Review').item.json.reviewer_id } }}",
+        "options": {}
+      },
+      "id": "e21",
+      "name": "Respond Rejected",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1320,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: false, reason: 'not_awaiting_human', message: 'Ticket is not in awaiting_human state (already resolved or not escalated).' } }}",
+        "options": {
+          "responseCode": 409
+        }
+      },
+      "id": "e22",
+      "name": "Respond Review Conflict",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1100,
+        450
+      ]
+    }
+  ],
+  "connections": {
+    "Escalate Webhook": {
+      "main": [
+        [
+          {
+            "node": "Normalize Escalation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Escalation": {
+      "main": [
+        [
+          {
+            "node": "Mark Awaiting Human",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark Awaiting Human": {
+      "main": [
+        [
+          {
+            "node": "Escalated?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Escalated?": {
+      "main": [
+        [
+          {
+            "node": "Log Escalation",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond Conflict",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log Escalation": {
+      "main": [
+        [
+          {
+            "node": "Stub Notify",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stub Notify": {
+      "main": [
+        [
+          {
+            "node": "Respond Escalated",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Review Webhook": {
+      "main": [
+        [
+          {
+            "node": "Normalize Review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Review": {
+      "main": [
+        [
+          {
+            "node": "Approve?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Approve?": {
+      "main": [
+        [
+          {
+            "node": "Approve Ticket",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Reject Ticket",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Approve Ticket": {
+      "main": [
+        [
+          {
+            "node": "Approved?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reject Ticket": {
+      "main": [
+        [
+          {
+            "node": "Rejected?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Approved?": {
+      "main": [
+        [
+          {
+            "node": "Log Approved",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond Review Conflict",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rejected?": {
+      "main": [
+        [
+          {
+            "node": "Log Rejected",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond Review Conflict",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log Approved": {
+      "main": [
+        [
+          {
+            "node": "Has Final Answer?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has Final Answer?": {
+      "main": [
+        [
+          {
+            "node": "Insert Reviewer Answer",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond Approved",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Insert Reviewer Answer": {
+      "main": [
+        [
+          {
+            "node": "Respond Approved",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log Rejected": {
+      "main": [
+        [
+          {
+            "node": "Respond Rejected",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "errorWorkflow": "wf05OpsErrors001"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}
