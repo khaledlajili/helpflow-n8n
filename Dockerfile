@@ -9,7 +9,7 @@
 #   * Do not COPY local files into /home/node/.n8n (ephemeral on Render).
 #   * Do not bake secrets into the image.
 
-FROM docker.n8n.io/n8nio/n8n:2.43.7
+FROM n8nio/n8n:2.43.7
 
 ENV N8N_USER_FOLDER=/home/node/.n8n \
     N8N_DIAGNOSTICS_ENABLED=false \
