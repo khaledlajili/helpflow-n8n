@@ -8,7 +8,8 @@
     "build": "npm run sync-kb && tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "sync-kb": "node scripts/sync-kb.mjs"
+    "sync-kb": "node scripts/sync-kb.mjs",
+    "deploy": "npm run build && gh-pages -d dist"
   },
   "dependencies": {
     "react": "^19.3.1",
