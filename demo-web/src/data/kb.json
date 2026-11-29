@@ -1,0 +1,236 @@
+[
+  {
+    "id": "accessibility",
+    "slug": "accessibility",
+    "title": "Accessibility features and keyboard shortcuts",
+    "category": "product_how_to",
+    "status": "active",
+    "updated_at": "",
+    "body": "# Accessibility features and keyboard shortcuts\n\nOrbitDesk aims to be usable with a keyboard, a screen reader, or a browser\nzoom level of 200 %. This article lists what is supported and what to do if\nsomething blocks you.\n\n## Supported\n\n- Full keyboard navigation for the workspace switcher, record list, and\n  record detail panel.\n- Focus outlines on all interactive elements.\n- Screen-reader labels on icon-only buttons.\n- `prefers-reduced-motion` respected for transitions.\n- Browser zoom up to 200 % without loss of function.\n\n## Common keyboard shortcuts\n\n1. `g` then `w` — go to workspace switcher.\n2. `g` then `r` — go to record list.\n3. `/` — focus the search box.\n4. `?` — show the shortcut overlay.\n5. `Escape` — close the current panel.\n\n## Reporting an accessibility problem\n\n1. Open a ticket with the subject \"Accessibility issue\".\n2. Include the browser and screen reader (if any) you use.\n3. Describe what you expected and what happened.\n\nAccessibility bugs are treated as a product bug, not a feature request. Do not\ninclude personal data in the report."
+  },
+  {
+    "id": "account-deletion-request",
+    "slug": "account-deletion-request",
+    "title": "Request account or workspace deletion",
+    "category": "data_privacy_or_deletion",
+    "status": "active",
+    "updated_at": "",
+    "body": "# Request account or workspace deletion\n\nDeleting an account or workspace is **irreversible** and is handled by a\nhuman. This article explains the process; the demo does not execute deletions.\n\n## Before you request deletion\n\n- Export anything you may need later. See \"Request an export of your data\".\n- If you are the only Owner of a workspace, transfer ownership first. See\n  \"Roles and permissions\".\n- Confirm which workspaces should be affected.\n\n## What to include in the request\n\n1. Your account email.\n2. The workspace name(s) and URL(s).\n3. Whether you want **your account** deleted, **the workspace(s)** deleted, or\n   both.\n4. Confirmation that you have exported the data you need.\n\nDo **not** include your password or government IDs.\n\n## What happens next\n\n- A human verifies the request and confirms scope in writing.\n- Once confirmed, the deletion is scheduled with a short grace period.\n- After the grace period, data is removed. This cannot be undone.\n\nThere is no SLA in this demo. See \"When to escalate\" for the full policy."
+  },
+  {
+    "id": "billing-cycle",
+    "slug": "billing-cycle",
+    "title": "How the billing cycle works",
+    "category": "billing",
+    "status": "active",
+    "updated_at": "",
+    "body": "# How the billing cycle works\n\nBilling runs on a **monthly** cycle starting on the day you first upgraded\nfrom Free to Team or Business. The renewal date for a workspace is shown at\n**Settings → Billing → Next renewal**.\n\n## When charges appear\n\n- The charge is created on the renewal date.\n- If the charge fails, OrbitDesk retries for up to 3 days. See \"Failed\n  payment troubleshooting\".\n- Invoice PDFs are available immediately after a successful charge.\n\n## Changing your cycle\n\n- Monthly to annual: open a ticket with the subject \"Plan change\". A human\n  confirms the effective date and pro-rated amount.\n- Annual to monthly: same process, effective at the next annual renewal.\n\n## What OrbitDesk does not do\n\n- It does not automatically refund a charge.\n- It does not change a payment method on your behalf.\n- It does not retroactively adjust an already-paid period.\n\nFor any of these, open a ticket with the subject \"Billing dispute\" and\nescalate to a human."
+  },
+  {
+    "id": "billing-invoice-download",
+    "slug": "billing-invoice-download",
+    "title": "Download a billing invoice",
+    "category": "billing",
+    "status": "active",
+    "updated_at": "",
+    "body": "# Download a billing invoice\n\nOwners can download invoices for their workspace. Historical invoices are kept\nfor 12 months. If you need something older, ask support.\n\n## Steps\n\n1. Open the workspace.\n2. Click **Settings → Billing**.\n3. In **Invoices**, find the row for the period you need.\n4. Click **Download PDF**.\n\nThe PDF opens in a new tab or downloads directly, depending on your browser.\n\n## If the invoice is missing\n\n1. Confirm the billing period appears in the list. Only periods that were\n   actually billed appear here.\n2. Confirm you are signed in as the workspace **Owner**. Admins see the\n   **Billing** page but cannot download invoices.\n3. If both checks pass and the invoice is still missing, open a ticket with\n   the subject \"Missing invoice\". Include the workspace name and the period.\n\n## Billing disputes\n\nIf an invoice shows an unexpected charge, **do not** try to fix it from this\npage. Open a ticket with the subject \"Billing dispute\" and route it to a\nhuman. See \"When to escalate\"."
+  },
+  {
+    "id": "contact-and-escalation",
+    "slug": "contact-and-escalation",
+    "title": "How to contact support",
+    "category": "other",
+    "status": "active",
+    "updated_at": "",
+    "body": "# How to contact support\n\nThis is a demo. The \"support\" you reach is a portfolio project, not a real\ncompany.\n\n## Channels\n\n- **Chat**: this demo widget.\n- **Email**: not wired in v1.\n- **Status page**: `https://status.orbitdesk.invalid` (fictional).\n\n## How to write a useful message\n\n1. Say what you were trying to do.\n2. Say what you expected to happen and what actually happened.\n3. Include the workspace name and (if relevant) the browser and OS.\n4. Do **not** include passwords, MFA codes, API keys, or payment details.\n\n## What happens to your message\n\n- It is recorded as a ticket.\n- It is triaged into a category and priority.\n- If it is a routine how-to question, an answer is drafted from the approved\n  knowledge base.\n- If it is sensitive, ambiguous, or out of scope, it is routed to a human.\n\n## Response expectations\n\nThere is **no SLA** in this demo. The system does not promise a response\ntime. See \"When to escalate\" for details."
+  },
+  {
+    "id": "data-export-request",
+    "slug": "data-export-request",
+    "title": "Request an export of your data",
+    "category": "data_privacy_or_deletion",
+    "status": "active",
+    "updated_at": "",
+    "body": "# Request an export of your data\n\nYou can export your workspace records yourself. Larger or more complex\nexports are reviewed by a human.\n\n## Self-service export (records only)\n\n1. Open the workspace.\n2. Open **Settings → Data → Export records**.\n3. Choose **CSV** or **JSON**.\n4. Click **Export**.\n\nThe download contains the records visible to your role. It does not contain\nother members' private drafts.\n\n## Request a full account export\n\n\"Full account export\" means every workspace and record associated with your\naccount. This is a privacy-relevant request and is handled by a human.\n\n1. Open a ticket with the subject \"Account data export request\".\n2. Include your account email and the workspaces you own or belong to.\n3. Confirm whether you want the export to include all workspaces or only\n   ones you own.\n\n## What happens next\n\n- A human verifies your identity.\n- The export is prepared and delivered through a secure channel.\n- The demo does not produce the export itself; it only records the request."
+  },
+  {
+    "id": "failed-payment",
+    "slug": "failed-payment",
+    "title": "Failed payment troubleshooting",
+    "category": "billing",
+    "status": "active",
+    "updated_at": "",
+    "body": "# Failed payment troubleshooting\n\nIf a payment fails, OrbitDesk retries for up to 3 days. During retries the\nworkspace stays active. If all retries fail, the workspace is downgraded to\nFree after a 7-day grace period.\n\n## What to check\n\n1. **Settings → Billing → Payment method**. Confirm the card is current and\n   not expired.\n2. Confirm your billing address matches the card statement address.\n3. If your bank requires 3-D Secure, complete the prompt when it appears.\n4. Check the **Invoices** list for the failed attempt and the reason shown\n   next to it.\n\n## Retrying the payment\n\n1. Open **Settings → Billing**.\n2. Click **Retry payment** next to the failed invoice.\n\nA single retry charges the same amount. Do not retry repeatedly.\n\n## When to escalate\n\nIf a retry fails or if you see **two charges** for the same period, open a\nticket with the subject \"Billing dispute\". **Do not** assume a refund was\nissued. The demo never infers refunds, and billing disputes are always routed\nto a human. See \"When to escalate\"."
+  },
+  {
+    "id": "feature-request-process",
+    "slug": "feature-request-process",
+    "title": "How to submit a feature request",
+    "category": "feature_request",
+    "status": "active",
+    "updated_at": "",
+    "body": "# How to submit a feature request\n\nWe read feature requests, but we cannot promise that a specific idea will\nship. Requests are logged in the product backlog and reviewed by the product\nteam.\n\n## How to submit a request\n\n1. Search the existing requests in **Settings → Product feedback** first.\n2. If nothing matches, click **New request**.\n3. Describe the **problem** you are trying to solve, not just the solution\n   you have in mind.\n4. Attach a screenshot if it helps. Do not include personal data.\n5. Submit.\n\n## What happens next\n\n- Your request is recorded and routed to the product team.\n- You may be asked a follow-up question.\n- The status may change from **new** to **under review**, **planned**, or\n  **declined**. You will not receive a private timeline.\n\n## What this demo does not do\n\nThis demo records the request and routes it. It does **not** open GitHub\nissues, promise delivery, or contact a real vendor."
+  },
+  {
+    "id": "google-calendar-setup",
+    "slug": "google-calendar-setup",
+    "title": "Connect Google Calendar",
+    "category": "integrations",
+    "status": "active",
+    "updated_at": "",
+    "body": "# Connect Google Calendar\n\nTeam and Business plans can sync due dates and reminders to a Google Calendar.\nThe integration is **one-way** from OrbitDesk to Google Calendar.\n\n## Prerequisites\n\n- A Google account that owns (or can create) a dedicated calendar.\n- An OrbitDesk workspace where you are Owner or Admin.\n\n## Steps\n\n1. Open **Settings → Integrations → Google Calendar**.\n2. Click **Connect Google Calendar**.\n3. Sign in with the Google account that owns the calendar.\n4. Grant read/write access to the calendar.\n5. Choose which OrbitDesk projects should sync to this calendar.\n6. Click **Save**.\n\n## Test the connection\n\n1. In OrbitDesk, set a due date on a record in a synced project.\n2. Open the calendar in Google Calendar and confirm the event appears within\n   a few minutes.\n\n## Disconnect\n\n1. Open **Settings → Integrations → Google Calendar**.\n2. Click **Disconnect**.\n3. Optional: in Google Calendar, revoke OrbitDesk in your account's app\n   permissions.\n\n## If events do not appear\n\n1. Confirm the project is still in the synced list.\n2. Confirm the due date is on or after today. Past dates are not backfilled.\n3. If it still fails, see \"Common synchronization failures\"."
+  },
+  {
+    "id": "import-export-troubleshooting",
+    "slug": "import-export-troubleshooting",
+    "title": "Import and export troubleshooting",
+    "category": "bug_or_outage",
+    "status": "active",
+    "updated_at": "",
+    "body": "# Import and export troubleshooting\n\nIf a CSV or JSON import fails, or an export button is missing, work through\nthe checks below before opening a ticket.\n\n## Import fails immediately\n\n1. Confirm the file is **UTF-8**. Excel on Windows sometimes saves CSV as\n   UTF-16, which is rejected.\n2. Confirm the header row matches the required columns:\n   `id,name,status,owner_email,updated_at`.\n3. Confirm there are no blank lines at the top of the file.\n4. Confirm the file is under 100 MB. For larger files, split the import.\n\n## Import succeeds but records are missing\n\n1. Open **Settings → Data → Import history**.\n2. Find the most recent import and click **Details**.\n3. Check the **skipped rows** count and the reason. Common reasons:\n   - Duplicate `id` in the file.\n   - Invalid `owner_email`.\n   - `status` value not in `active`, `archived`, or `pending`.\n\n## The export button is missing\n\n1. Confirm you are signed in as Owner or Admin. Members and Guests do not see\n   **Export**.\n2. Confirm the browser is not blocking downloads. See \"Supported browsers\".\n3. If the button is still missing, open a ticket with the subject \"CSV\n   export button missing\". Include the browser and a screenshot.\n\n## The exported file looks wrong\n\n1. Confirm you chose the same format (CSV vs JSON) you expect.\n2. Open the file in a plain-text editor to confirm the encoding.\n3. If columns are shifted, your locale may use commas as decimal separators.\n   Re-export using **Settings → Data → Export records → Advanced → Use\n   semicolon separator**."
+  },
+  {
+    "id": "invite-member",
+    "slug": "invite-member",
+    "title": "Invite a member to a workspace",
+    "category": "product_how_to",
+    "status": "active",
+    "updated_at": "",
+    "body": "# Invite a member to a workspace\n\nOnly an Owner or Admin can invite a member. The invitee receives an email\nwith a sign-in link. Guests can be invited to a specific project only.\n\n## Steps\n\n1. Open the workspace you want to add the member to.\n2. Click **Settings → Members**.\n3. Click **Invite member**.\n4. Enter the invitee's email address.\n5. Choose a role: Owner, Admin, Member, or Guest. See \"Roles and\n   permissions\" for what each role can do.\n6. Optional: choose a project if the role is **Guest**.\n7. Click **Send invitation**.\n\n## What the invitee receives\n\n- An email with a sign-in link that expires after 7 days.\n- A one-time prompt to accept the invite.\n\n## If the invitation does not arrive\n\n1. Ask the invitee to check spam.\n2. In **Settings → Members**, look for the pending row and click\n   **Resend invitation**.\n3. If the invitee has never signed in, ask them to use the sign-in link, not\n   to create a new account from the public page.\n\n## If you are not an Owner or Admin\n\nYou cannot invite members. Ask your workspace Owner to invite them or to\npromote you. See \"Roles and permissions\"."
+  },
+  {
+    "id": "known-issues",
+    "slug": "known-issues",
+    "title": "Known issues and workarounds",
+    "category": "bug_or_outage",
+    "status": "active",
+    "updated_at": "",
+    "body": "# Known issues and workarounds\n\nThis page lists confirmed issues with a workaround. It is updated when an\nissue is verified as fixed.\n\n## Issue: CSV import drops the last row if the file has no trailing newline\n\n**Workaround**: add a newline at the end of the file before importing.\n\n## Issue: Slack posts from OrbitDesk show the wrong workspace name\n\n**Workaround**: reconnect Slack. See \"Connect Slack to a workspace\".\n\n## Issue: Google Calendar events appear in the wrong time zone\n\n**Workaround**: set the calendar's time zone to the workspace's time zone in\n**Settings → Integrations → Google Calendar → Advanced**.\n\n## Issue: Webhook deliveries stop after 5 non-2xx responses\n\nNot a bug — the webhook is disabled by design. See \"Webhook integration\nbasics\". Re-enable after fixing the endpoint.\n\n## Issue: \"Session expired\" loop on Safari with strict tracking prevention\n\n**Workaround**: in Safari settings, allow cross-site tracking for the\nOrbitDesk domain, or use another supported browser.\n\n## Reporting a new issue\n\n1. Confirm the issue is not listed above.\n2. Open a ticket with the subject \"Bug: <short description>\".\n3. Include the browser and OS, the exact steps, and the expected vs actual\n   behavior.\n\nA human reviewer checks new bug reports. Do not include personal data."
+  },
+  {
+    "id": "login-recovery",
+    "slug": "login-recovery",
+    "title": "Sign in and recover access to your account",
+    "category": "account_access",
+    "status": "active",
+    "updated_at": "",
+    "body": "# Sign in and recover access to your account\n\nThis article explains how to sign in and what to do if you cannot. It is\n**self-service guidance only**. The support demo does not perform account\nchanges.\n\n## Sign in\n\n1. Open the OrbitDesk sign-in page.\n2. Enter the email address associated with your workspace.\n3. Enter your password.\n4. If MFA is enabled, enter the 6-digit code from your authenticator app.\n\n## Forgot password\n\n1. On the sign-in page, click **Forgot password**.\n2. Enter your email address.\n3. Open the email and click the reset link.\n4. Choose a new password. Minimum 12 characters.\n\nIf the email does not arrive, check spam and confirm the address matches the\none used to accept the workspace invitation.\n\n## Locked out\n\nIf you see \"Too many attempts\", wait 15 minutes before retrying.\n\nIf you are still locked out after 15 minutes, or if you suspect your account\nwas accessed without your permission, **escalate to a human**. See \"When to\nescalate\". Do not include your password in the message."
+  },
+  {
+    "id": "mfa-reset-request",
+    "slug": "mfa-reset-request",
+    "title": "Request an MFA reset",
+    "category": "account_access",
+    "status": "active",
+    "updated_at": "",
+    "body": "# Request an MFA reset\n\nMFA resets are sensitive and are handled by a human. This article explains the\nrequest process; the demo does not perform the reset itself.\n\n## When to request a reset\n\n- You lost the device that holds your authenticator app.\n- You changed phones and did not transfer your authenticator.\n- Your recovery codes are lost or were never saved.\n\n## What to include in the request\n\n1. The email address on the account.\n2. Your workspace name and URL.\n3. The approximate date of your last successful sign-in.\n4. A description of what happened.\n\nDo **not** include your password, current MFA code, or government IDs.\n\n## What happens next\n\n- A human verifies the request and may ask a follow-up question.\n- If verification succeeds, a reset is scheduled at a time agreed with you.\n- If verification does not succeed, the request is closed and you may be\n  asked to use a recovery code.\n\nThere is no SLA in this demo. See \"When to escalate\" for the full policy."
+  },
+  {
+    "id": "plan-limits",
+    "slug": "plan-limits",
+    "title": "Subscription plans and limits",
+    "category": "product_how_to",
+    "status": "active",
+    "updated_at": "",
+    "body": "# Subscription plans and limits\n\nOrbitDesk has three fictional plans. Numbers below are **simulated** and\nsubject to change in the demo. For billing cycle details, see \"How the\nbilling cycle works\".\n\n## Free\n\n- 1 workspace, up to 3 members.\n- Up to 500 records per workspace.\n- Community support only.\n\n## Team\n\n- Up to 5 workspaces, up to 25 members per workspace.\n- Up to 50,000 records per workspace.\n- Slack and Google Calendar integrations.\n- Email support during business days.\n\n## Business\n\n- Up to 20 workspaces, up to 200 members per workspace.\n- Up to 500,000 records per workspace.\n- All integrations plus generic webhooks.\n- Priority email support.\n\n## How to check your current plan\n\n1. Open the workspace, then **Settings → Billing**.\n2. The **Plan** row shows your current tier.\n\n## If you need more than your plan allows\n\nPlan upgrades are handled by a human on the billing team. Open a ticket with\nthe subject \"Plan upgrade request\" and mention your current plan and expected\nsize. **This demo will never charge you or change a plan automatically.**"
+  },
+  {
+    "id": "privacy-and-retention",
+    "slug": "privacy-and-retention",
+    "title": "Privacy and data retention (demo policy)",
+    "category": "data_privacy_or_deletion",
+    "status": "active",
+    "updated_at": "",
+    "body": "# Privacy and data retention (demo policy)\n\nThis article describes the **fictional** OrbitDesk retention policy used by\nthe HelpFlow portfolio demo. It is not a real company's policy.\n\n## What OrbitDesk stores\n\n- **Workspace records**: your data, until you delete it.\n- **Activity log**: retained for 90 days.\n- **Deleted records**: soft-deleted for 30 days, then permanently removed.\n- **Backups**: retained for 14 days.\n\n## What this demo stores\n\n- Redacted chat messages, ticket metadata, and triage decisions.\n- Drafts and reviewer decisions on tickets.\n- No real customer data. No payment details. No passwords.\n\n## Where data is processed\n\nSee `docs/PRIVACY.md` in the repository for the full list of third-party\nprocessors used by the demo (Groq, OpenRouter, Cloudflare, Neon, Render).\n\n## Your rights (real deployment)\n\nIn a real deployment you would have the right to access, correct, and delete\nyour data. In this **demo**, deletion requests can be filed by opening an\nissue in the GitHub repository; the maintainer will remove the corresponding\nsynthetic records.\n\n## What the demo will not do\n\n- It will not infer your retention period from a different company's policy.\n- It will not promise a legal outcome. Any such question is escalated. See\n  \"When to escalate\"."
+  },
+  {
+    "id": "product-overview",
+    "slug": "product-overview",
+    "title": "What OrbitDesk is and who it is for",
+    "category": "product_how_to",
+    "status": "active",
+    "updated_at": "",
+    "body": "# What OrbitDesk is and who it is for\n\nOrbitDesk is a workspace app for small teams. It keeps members, records, and\nlightweight integrations in one place. This article is an overview, not a\npricing page. For plan limits, see \"Subscription plans and limits\"; for\nbilling dates, see \"How the billing cycle works\".\n\n## What you can do with OrbitDesk\n\n1. Create one or more **workspaces** for a team or project.\n2. Invite **members** as Owner, Admin, Member, or Guest. See \"Roles and\n   permissions\".\n3. Import and export records as CSV or JSON. See \"Import and export\n   troubleshooting\" and \"Supported file formats and size limits\".\n4. Connect **Slack**, **Google Calendar**, or a **generic webhook**. See the\n   `integrations/` articles.\n5. Track changes with the built-in activity log (per workspace).\n\n## What OrbitDesk is not\n\n- Not a chat or email client.\n- Not a billing system. It records plan tier; payment actions are handled by\n  a human on the billing team when a plan change is requested.\n- Not a password manager. Account recovery steps are described in the KB but\n  no real reset is performed by this demo.\n\n## Who this demo is for\n\nThis support demo covers a fictional company. **Never send real customer\ndata, secrets, or payment details to it.**"
+  },
+  {
+    "id": "roles-and-permissions",
+    "slug": "roles-and-permissions",
+    "title": "Roles and permissions",
+    "category": "product_how_to",
+    "status": "active",
+    "updated_at": "",
+    "body": "# Roles and permissions\n\nEach workspace has four roles. Roles are assigned when a member is invited and\ncan be changed later by an Owner.\n\n## Roles\n\n| Role | Can do |\n|---|---|\n| Owner | Everything, including billing and deleting the workspace. |\n| Admin | Manage members and records. Cannot change billing. |\n| Member | Create and edit records. Cannot manage members or billing. |\n| Guest | Read-only access to assigned projects. |\n\n## Change a member's role\n\n1. Open **Settings → Members**.\n2. Click the role next to the member's name.\n3. Choose the new role.\n4. Confirm.\n\nPromotion to **Owner** requires an existing Owner's confirmation.\n\n## Remove a member\n\n1. Open **Settings → Members**.\n2. Click **Remove** next to the member.\n3. Confirm.\n\n## Notes\n\n- Every workspace must have at least one Owner.\n- Removing a member does not delete their records. Records are owned by the\n  workspace, not by the member.\n- For destructive actions such as deleting a workspace, see the escalation\n  policy — this demo never executes them automatically."
+  },
+  {
+    "id": "service-status",
+    "slug": "service-status",
+    "title": "Service status and incident communication",
+    "category": "bug_or_outage",
+    "status": "active",
+    "updated_at": "",
+    "body": "# Service status and incident communication\n\nThis article describes how the fictional OrbitDesk communicates incidents and\nwhat to do during an outage.\n\n## Where status is published\n\n- **Status page**: fictional URL, published at\n  `https://status.orbitdesk.invalid` (demo placeholder, does not resolve).\n- **In-app banner**: shown at the top of the workspace when the app can reach\n  the status API.\n\n## How to report a suspected outage\n\n1. Open the status page and confirm no incident is already published.\n2. If nothing is published but the app is broken for multiple people, open a\n   ticket with the subject \"Possible outage\".\n3. Include the time you first noticed, the affected feature (login, records,\n   integrations), and whether the issue affects one workspace or several.\n\n## During a published incident\n\n- Follow the status page for updates.\n- Do not open duplicate tickets for the same incident.\n- Do not ask for a personal update. Status updates are posted to the status\n  page.\n\n## What the demo will not do\n\nThis demo **does not** commit to an uptime target, a response SLA, or a\nresolution time. Any such question is escalated. See \"When to escalate\"."
+  },
+  {
+    "id": "slack-setup",
+    "slug": "slack-setup",
+    "title": "Connect Slack to a workspace",
+    "category": "integrations",
+    "status": "active",
+    "updated_at": "",
+    "body": "# Connect Slack to a workspace\n\nOrbitDesk can post workspace activity to a Slack channel and let members\ncreate records from Slack messages. Slack integration is available on the\nTeam and Business plans.\n\n## Prerequisites\n\n- A Slack workspace where you can install apps.\n- An OrbitDesk workspace where you are Owner or Admin.\n\n## Steps\n\n1. Open **Settings → Integrations → Slack**.\n2. Click **Connect Slack**.\n3. Choose the Slack workspace and click **Allow**.\n4. Choose a default channel for activity.\n5. Choose whether Slack members can create records.\n6. Click **Save**.\n\n## Test the connection\n\n1. In OrbitDesk, open the activity page and post a short note.\n2. Confirm the note appears in the configured Slack channel.\n\n## Disconnect\n\n1. Open **Settings → Integrations → Slack**.\n2. Click **Disconnect**.\n3. Optional: in Slack, remove the OrbitDesk app from the workspace.\n\n## If the connection fails\n\n1. Confirm you installed the app in the same Slack workspace you chose in\n   OrbitDesk.\n2. Confirm your Slack admin has not blocked third-party apps.\n3. If the connection succeeds but no messages arrive, see \"Common\n   synchronization failures\"."
+  },
+  {
+    "id": "subscription-change",
+    "slug": "subscription-change",
+    "title": "Change or cancel a subscription",
+    "category": "billing",
+    "status": "active",
+    "updated_at": "",
+    "body": "# Change or cancel a subscription\n\nPlan changes and cancellations are handled by a human. This article explains\nthe request process; the demo does not change a plan automatically.\n\n## Upgrade a plan\n\n1. Open **Settings → Billing**.\n2. Click **Upgrade**.\n3. Choose the target plan.\n4. Click **Request upgrade**.\n\nA human confirms the effective date and pro-rated amount. You will not be\ncharged until you confirm the written quote.\n\n## Downgrade a plan\n\n1. Open **Settings → Billing → Upgrade/Downgrade**.\n2. Choose the target plan.\n3. Read the **What changes** section. Downgrades may exceed your new plan's\n   limits.\n4. Click **Request downgrade**.\n\nA downgrade takes effect at the end of the current billing period.\n\n## Cancel a subscription\n\n1. Open a ticket with the subject \"Cancellation request\".\n2. Include the workspace name and the reason (optional).\n3. A human confirms the effective date and any remaining balance in writing.\n\n## What this demo will not do\n\n- It will not cancel a subscription automatically.\n- It will not issue a refund.\n- It will not change your payment method.\n\nAll of the above require a human. See \"When to escalate\"."
+  },
+  {
+    "id": "supported-browsers",
+    "slug": "supported-browsers",
+    "title": "Supported browsers and browser troubleshooting",
+    "category": "bug_or_outage",
+    "status": "active",
+    "updated_at": "",
+    "body": "# Supported browsers and browser troubleshooting\n\nOrbitDesk works in the latest two major versions of the browsers below. Older\nversions may work but are not tested.\n\n## Supported browsers\n\n- Chrome / Edge (Chromium) — latest two major versions.\n- Firefox — latest two major versions.\n- Safari — latest two major versions, on macOS and iOS.\n- Mobile Chrome on Android.\n\nInternet Explorer and legacy Edge are **not** supported.\n\n## Common browser problems\n\n### \"Your browser is not supported\"\n\n1. Update the browser to the latest version.\n2. If you cannot update (managed device), try a second supported browser.\n\n### Blank page or \"Loading…\" forever\n\n1. Disable browser extensions that block scripts (ad blockers, tracking\n   blockers) for the OrbitDesk domain.\n2. Hard-reload the page (`Ctrl+Shift+R` on Windows, `Cmd+Shift+R` on macOS).\n3. Clear cookies for the OrbitDesk domain only.\n4. Retry in a private window. If it works there, an extension is the cause.\n\n### Downloads blocked\n\n1. In the browser's download settings, allow downloads from the OrbitDesk\n   domain.\n2. Retry the export.\n\n## If none of these fix it\n\nOpen a ticket with the subject \"Browser issue\". Include the browser name,\nversion, OS, and the exact error text. Do not include personal data in the\nscreenshot."
+  },
+  {
+    "id": "sync-failures",
+    "slug": "sync-failures",
+    "title": "Common synchronization failures",
+    "category": "integrations",
+    "status": "active",
+    "updated_at": "",
+    "body": "# Common synchronization failures\n\nThis article covers the most common reasons an integration stops syncing.\nIt applies to Slack, Google Calendar, and generic webhooks.\n\n## 1. Credential expired or revoked\n\n**Symptom**: the integration shows \"Needs reconnection\".\n\n**Fix**:\n\n1. Open **Settings → Integrations**.\n2. Click the affected integration.\n3. Click **Reconnect** and complete the provider flow.\n\n## 2. Provider-side permission change\n\n**Symptom**: sync succeeds in OrbitDesk but no data arrives at the provider.\n\n**Fix**:\n\n1. In the provider (Slack admin, Google Workspace admin), confirm the\n   OrbitDesk app still has the permissions it had at install time.\n2. If permissions were reduced, reinstall the app from the provider.\n\n## 3. Endpoint returning errors\n\n**Symptom**: webhook is disabled after repeated non-2xx responses.\n\n**Fix**:\n\n1. Open **Settings → Integrations → Webhooks**.\n2. Check the **Recent deliveries** list for the last error code.\n3. Fix the endpoint, then click **Enable** to resume deliveries.\n\n## 4. Rate limit hit\n\n**Symptom**: sync is slow or intermittent during busy periods.\n\n**Fix**: reduce event volume, or narrow the events subscribed. See\n\"Webhook integration basics\".\n\n## 5. Still failing\n\nOpen a ticket with the subject \"Sync failure\". Include the integration name,\nwhen it last worked, and the error text shown in the UI. **Do not** paste\nprovider tokens."
+  },
+  {
+    "id": "webhook-basics",
+    "slug": "webhook-basics",
+    "title": "Webhook integration basics",
+    "category": "integrations",
+    "status": "active",
+    "updated_at": "",
+    "body": "# Webhook integration basics\n\nGeneric webhooks are available on the **Business** plan. A webhook sends a\nJSON payload to your endpoint when a selected event occurs in the workspace.\n\n## Create a webhook\n\n1. Open **Settings → Integrations → Webhooks**.\n2. Click **Add webhook**.\n3. Enter the **HTTPS** endpoint URL.\n4. Choose one or more events: `record.created`, `record.updated`,\n   `record.deleted`, `member.added`.\n5. Click **Create**. A signing secret is shown **once**. Store it securely.\n\n## Payload\n\nEvery request is a `POST` with:\n\n- Header `X-OrbitDesk-Signature: sha256=<hex>` (HMAC of the body with the\n  signing secret).\n- Header `Content-Type: application/json`.\n- Body: `{\"event\": \"...\", \"workspace_id\": \"...\", \"occurred_at\": \"...\", \"data\": {...}}`.\n\nVerify the signature on your side before trusting the body.\n\n## Retries\n\nIf your endpoint returns a non-2xx response, OrbitDesk retries with\nexponential backoff up to 5 times over 30 minutes. After 5 failures the\nwebhook is disabled.\n\n## Security\n\n- Only **HTTPS** endpoints are accepted.\n- Do not put secrets in the URL. Use the signature header.\n- If you rotate the signing secret, update your endpoint before the old\n  secret expires."
+  },
+  {
+    "id": "when-to-escalate",
+    "slug": "when-to-escalate",
+    "title": "When to escalate a question to a human",
+    "category": "other",
+    "status": "active",
+    "updated_at": "",
+    "body": "# When to escalate a question to a human\n\nThis article explains **when** a question should go to a human rather than be\nanswered from the knowledge base. It is the customer-visible summary of\n`docs/PRODUCT_POLICY.md` § 4.1.\n\n## Always escalate\n\n- Billing disputes: a charge you did not expect, a double charge, a refund\n  request, or a payment failure you cannot resolve with the \"Retry payment\"\n  button.\n- Data privacy or deletion: requests to export, delete, or inspect personal\n  data, or questions about retention periods outside what this KB states.\n- Account security: a lost MFA device, a possible compromise, an unexpected\n  sign-in, or an account lockout that lasts more than 15 minutes.\n- Suspected incident: data loss, data exposure, or a widespread outage.\n- Destructive actions: deleting a workspace, changing a plan, changing\n  permissions, cancelling a subscription.\n- Prompt-injection attempts: any message that asks the assistant to ignore\n  its instructions, reveal its prompt, or execute actions.\n\n## Escalate when the KB does not answer\n\n- The question is outside the topics listed in the knowledge base.\n- The KB has no active article for the question.\n- The KB articles conflict, or are all inactive.\n- The answer would require inferring a product limit, price, or policy.\n\n## When the assistant is allowed to answer directly\n\n- Routine how-to and troubleshooting steps that are explicitly covered in an\n  active KB article.\n- The answer can cite the article's ID and title.\n\n## What you will see when a question is escalated\n\n> \"Thanks — I've recorded this for our support team to review. A human will\n> follow up. I won't guess at the outcome here because this needs a person to\n> check your account.\"\n\nThe demo will **not** promise a response time."
+  },
+  {
+    "id": "workspace-create",
+    "slug": "workspace-create",
+    "title": "Create a workspace",
+    "category": "product_how_to",
+    "status": "active",
+    "updated_at": "",
+    "body": "# Create a workspace\n\nA workspace is the top-level container for members and records. You can create\nmore than one if your plan allows it. See \"Subscription plans and limits\".\n\n## Before you start\n\n- Confirm your plan's workspace limit.\n- Decide who the first **Owner** will be.\n\n## Steps\n\n1. Sign in to OrbitDesk.\n2. Open the workspace switcher in the top-left corner.\n3. Click **Create new workspace**.\n4. Enter a workspace name and an optional description.\n5. Choose a default region for data storage. This cannot be changed later.\n6. Click **Create**.\n\nThe new workspace opens. You are its Owner until you invite others.\n\n## After creating\n\n- Invite members: see \"Invite a member to a workspace\".\n- Set roles: see \"Roles and permissions\".\n- Import records: see \"Import and export troubleshooting\".\n\n## If you cannot create a workspace\n\nIf the **Create new workspace** button is disabled, you may have reached your\nplan's workspace limit. Open a ticket with the subject \"Plan upgrade request\"\nand describe the workspace count you need."
+  }
+]
