@@ -33,3 +33,5 @@ logs/
 
 # Temporary staging & test outputs
 .tmp/
+
+deploy
